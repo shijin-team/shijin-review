@@ -21,6 +21,6 @@ async function run(){
   process.once('SIGINT',()=>server.close())
 }
 run().catch(e=>{
-  console.error(e.code==='EADDRINUSE'?'本机连接端口已占用。若已启动拾金助手，请回网页点击连接。':'未能启动拾金助手，请确认系统允许使用本机回环连接。')
+  console.error(e.code==='EADDRINUSE'?'本机连接端口已占用。升级时先在旧助手的启动窗口按 Ctrl+C 退出，再运行新版 Start.cmd。若已是新版，请回网页连接。':'未能启动拾金助手，请确认系统允许使用本机回环连接。')
   process.exitCode=1
 })

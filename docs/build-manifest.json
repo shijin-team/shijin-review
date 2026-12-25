@@ -1,7 +1,7 @@
 {
-  "id": "cf123b2b5ea955746c06ced0ad21e3a33516dd5f02ebe6166f9c79b078a70e75",
+  "id": "0674fc01fefc66985e73a3ce56075e0b2227455064e51f99ee56ed41d8b0b60f",
   "count": 21,
-  "sum": 2208333,
+  "sum": 2212887,
   "seen": [
     {
       "path": "404.html",
@@ -95,13 +95,13 @@
     },
     {
       "path": "shijin-gpt-windows.zip",
-      "size": 145580,
-      "sha256": "0c0b594caf4974c3a14af78e011e0cb0f1430bef339a0018f86816c7048514dd"
+      "size": 147324,
+      "sha256": "409a3a9b9c50998df681780947d9a4b343145fd264823304aec8079b444421d8"
     },
     {
       "path": "studio.js",
-      "size": 403127,
-      "sha256": "1de95efe7aa7e4b4bf8160df4595590f5a92263a0807ab39d72dcc04f0065a05"
+      "size": 405937,
+      "sha256": "959c70530561f4135f06f6d4553416558bc36797b0597ccdec3f48707cefcedc"
     },
     {
       "path": "style.css",

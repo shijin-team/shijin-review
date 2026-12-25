@@ -39,7 +39,7 @@ function problem(code){
 export function createSession(ui,receiveEffort=()=>{}){
   let popup,channel,live=false,poll,handshake,paired=false,waiting,peer=endpoint,drawSlots=1
   const pending=new Map()
-  let localFilm=false,filmReason=''
+  let localFilm=false,filmReason='',usageWords=false
   function notify(note){ui({note,live,opening:!!popup&&!live,busy:pending.size>0,drawSlots})}
   function settle(id,error,result){
     const task=pending.get(id)
@@ -61,7 +61,7 @@ export function createSession(ui,receiveEffort=()=>{}){
     channel?.close()
     channel=null
     drawSlots=1
-    localFilm=false;filmReason=''
+    localFilm=false;filmReason='';usageWords=false
     for(const id of pending.keys())settle(id,problem('LINK_EXPIRED'))
     if(win&&!win.closed)setTimeout(()=>{try{win.close()}catch{}},300)
     if(waiting)clearInterval(waiting)
@@ -85,6 +85,7 @@ export function createSession(ui,receiveEffort=()=>{}){
       }else if(msg.type==='connected'&&paired&&!live&&msg.model==='gpt-6.3-astra'&&msg.account==='ChatGPT'){
         live=true
         drawSlots=peer===endpoint&&Number.isInteger(msg.drawSlots)&&msg.drawSlots>0?Math.min(drawLimit,msg.drawSlots):1
+        usageWords=msg.usageWords===true
         localFilm=peer===endpoint&&msg.localFilm===true
         filmReason=localFilm?'':msg.filmReason==='ffmpeg'?'ffmpeg':msg.filmReason==='canvas'?'canvas':'legacy'
         pageAccess.set('text',true)
@@ -160,5 +161,5 @@ export function createSession(ui,receiveEffort=()=>{}){
   })
   window.addEventListener('pagehide',()=>disconnect())
   return {connect,disconnect,stop,request,effort:value=>channel?.postMessage({type:'effort',value}),
-    get localFilm(){return localFilm},get filmReason(){return filmReason},get drawSlots(){return drawSlots},get connected(){return live}}
+    get usageWords(){return usageWords},get localFilm(){return localFilm},get filmReason(){return filmReason},get drawSlots(){return drawSlots},get connected(){return live}}
 }

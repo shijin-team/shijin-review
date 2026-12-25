@@ -20,9 +20,25 @@ export function vectorArt(data,style){
   const paper=style==='sticker'?'':'<rect width="1000" height="1000" fill="'+data.paper+'"/>'
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">'+paper+terms.join('')+'</svg>'
 }
+// 只在明确讨论模型用量时把 token 当成计量词。逐处检查，任何可疑值都不发给模型。
+function usageWord(text,hit){
+  const left=text.slice(0,hit.index).trimEnd()
+  const right=text.slice(hit.index+hit[0].length).trimStart()
+  if(/(?:[_-]|access|refresh|session|auth|secret|login|id|访问|授权|登录|认证|令牌|凭据)$/iu.test(left)||
+    /^["'”’]?\s*[:=]|^(?:值|等于|是|为)(?!单位|计价单位|计量单位)/u.test(right))return false
+  if(/^(?:的)?\s*(?:(?:相对|比较|很|太|更|有点|非常|并不|不|越来越)?(?:贵|便宜)|[单定计]价|价格|费用|成本|计费|(?:要)?多少钱|收费|付费|用量|消耗|开销|数量|总量|长度|额度|预算|上限|限制|速率|每秒|为单位|是计量单位|是计价单位|price\b|pricing\b|costs?\b|usage\b|count\b|per\s+second\b)/iu.test(right))return true
+  return /(?:计费单位是|计量单位是|按|每|每[十百千万亿]+|[十百千万亿\d]+个?|输入|输出|消耗|用量|模型|词元|per)\s*$/iu.test(left)&&
+    /^(?:$|[，。！？、,.!?）)])/u.test(right)
+}
+export function visualPrivate(value){
+  const x=value.normalize('NFKC').replace(/\p{Cf}/gu,'')
+  if(/(?:wxid_|https?:|www\.|[\w.-]+@[\w.-]+\.|(?:\d[ -]?){8,}|[a-z]:[\\/]|\\\\|(?:密钥|密码|sk-|gh[pousr]_|github_pat_|authorization|password|api[ _-]?key|secret\s*[:=]|AKIA[\w+-]{6,}|-----BEGIN |微信号|电话|手机号码|身份证|bearer)|[<>])/iu.test(x))return true
+  for(const hit of x.matchAll(/tokens?/giu))if(!usageWord(x,hit))return true
+  return false
+}
 export function clean(x,max=150){
   ensure(typeof x==='string'&&x.length<=max&&!/[\p{Cc}\p{Cf}]/u.test(x),'INVALID_INPUT')
-  if(/(?:wxid_|https?:|www\.|[\w.-]+@[\w.-]+\.|(?:\d[ -]?){8,}|[a-z]:[\\/]|\\\\|(?:密钥|密码|sk-|ghp_|token|authorization|password|api[_-]?key|微信号|电话|手机号码|身份证|bearer)|[<>])/iu.test(x.normalize('NFKC')))
+  if(visualPrivate(x))
     throw Object.assign(Error('AI_PRIVATE'),{status:422})
   return x.trim()
 }

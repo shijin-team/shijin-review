@@ -1,6 +1,8 @@
 拾金 · 本机 GPT 并行助手   Windows 版
 适用网页  https://shijin-creator.pages.dev/
 
+本版支持在口播中讨论 Token 用量和计费。升级前先下载稿件与出处，断开连接，在旧助手的启动窗口按 Ctrl+C 退出。
+
 1. 确认已在这台电脑的 Windows 版 Codex 中登录 ChatGPT，账号可使用 GPT‑6.3 Astra。
 2. 解压全部文件到新目录，双击 Start.cmd，保持启动窗口开启。助手优先使用已安装的 Codex 运行环境。若缺少 Node.js，安装 Node.js 22 或更高版本后再试。
 3. 在固定网址选择「连接本机 GPT」和「连接并行助手」。在本机小窗核对网址，点允许。连接不调用模型。请保持小窗和启动窗口开启。

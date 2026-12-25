@@ -1,4 +1,4 @@
-import {localFilm} from './local-film.mjs'
+import {localFilm,visualWarning} from './local-film.mjs'
 import {encode,readyToEncode} from './encode.mjs'
 import {preparation} from './prepare.mjs'
 import {motionControls} from './motion-controls.mjs'
@@ -208,6 +208,25 @@ export function exportPanel(s,{el,button,saveJSON,localFlow,signal,back,link,set
     if(busy||!consent.checked||signal.aborted||director.pending||art.checked&&!speech.checked&&!voice.files.length)return
     const previewOnly=mode==='preview'
     const target=mode==='one'?Number(one.value):undefined
+    if(art.checked&&!previewOnly){
+      const warning=visualWarning({
+        title:(link?.bound&&s.model&&s.evidence?.title)||s.draft.publication.title,
+        lines:prepared.lines,hints:s.look.hints,brief:director.filmOptions().brief,
+        direction:target?direction.value.trim():'',usageWords:link?.usageWords===true
+      })
+      if(warning){
+        if(!currentFrames().length)progress.clear()
+        feedback.hidden=false
+        feedback.textContent=warning.message
+        if(warning.upgrade){
+          const download=el('a','secondary','下载新版并行助手')
+          download.href='/shijin-gpt-windows.zip'
+          download.download='shijin-gpt-windows.zip'
+          feedback.append(' ',download)
+        }
+        return
+      }
+    }
     reset()
     job=new AbortController()
     drawing=new AbortController()

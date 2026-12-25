@@ -1,5 +1,9 @@
 import {forAssistant} from './web-effort.mjs'
 
+export function drawingNote(done){
+  return done?'已有画面已保留。继续生成时只补缺镜。':'尚未生成画面，请查看下方提示。'
+}
+
 export function progressState(count,ready,numbers,batch,elapsed,budget,level){
   const done=new Set(ready),active=new Set(numbers)
   const left=count-done.size-active.size
@@ -97,7 +101,7 @@ export function drawProgress({el,button,signal,lines,onPreview}){
     start.hidden=preview.hidden=!done.size||done.size===count||stopping||!!target
     start.textContent=preview.textContent=(running.size?'停止补绘，仅预演':'仅预演')+'已画的 '+done.size+' 镜和旁白'
     desc.textContent=target?'完成后只预演选中的镜头。':running.size?
-      '画好一组就会显示，全部画齐后自动合成有声视频。':'已有画面已保留。继续生成时只补缺镜。'
+      '画好一组就会显示，全部画齐后自动合成有声视频。':drawingNote(done.size)
   }
   function begin(action,data,readyNow,single){
     if(signal.aborted)return

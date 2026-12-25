@@ -1,4 +1,21 @@
+import {visualPrivate} from '../media/illustration.mjs'
 import {reviewedRows} from '../intake.mjs'
+
+// 配图会参考整稿，先逐项检查，拒绝时只指出位置，不回显原文。
+export function visualWarning({title='',lines=[],hints=[],brief='',direction='',usageWords=true}){
+  const fields=[['标题',title],
+    ...lines.map((s,i)=>['第 '+(i+1)+' 镜口播',s]),
+    ...hints.map((s,i)=>['第 '+(i+1)+' 镜画面提示',s]),
+    ['主体和动作要求',brief],['本镜画面要求',direction],['跨镜口播',lines.join('')]]
+  let legacy
+  for(const [where,value] of fields){
+    if(!value)continue
+    if(visualPrivate(value))return {message:where+'可能含凭据、联系方式或链接。请核对并脱敏后重试，本次未发起绘图。'}
+    if(!usageWords&&!legacy&&/token/i.test(value))legacy=where
+  }
+  if(legacy)return {upgrade:true,message:legacy+'里提到了模型用量，旧版助手会误拦。先下载稿件与出处，断开连接并退出旧助手。把新版解压到新目录，双击 Start.cmd，再回本页连接。'}
+  return null
+}
 
 export function receiveFilm(result,{draft,count,kind,target}){
   const {mp4,ready,selected}=result||{}

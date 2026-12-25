@@ -171,6 +171,6 @@ export function setup({el,button,studio}){
     if(s.phase==='ready'&&s.input&&!s.assist)hasGrant=false
   }
   return {get connected(){return link.connected},get drawSlots(){return link.drawSlots},get bound(){return link.connected&&hasGrant},
-    get localFilm(){return link.localFilm},get filmReason(){return link.filmReason},
+    get usageWords(){return link.usageWords},get localFilm(){return link.localFilm},get filmReason(){return link.filmReason},
     request:link.request,preview,criteria,editor,refresh,audit(){}}
 }

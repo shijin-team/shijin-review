@@ -2,6 +2,7 @@
 import {randomUUID,createHash} from 'node:crypto'
 import {checkExtract} from '../../../shared/contract.mjs'
 import {topicTask,scriptTask,MODEL,failure,clean} from '../../codex/tasks.mjs'
+import {clean as cleanVisual} from '../../media/illustration.mjs'
 import {boardTask} from '../../media/sequence-tasks.mjs'
 import {chooseEvidence,verifyLesson} from '../../intake.mjs'
 import {formProblem} from '../../draft.mjs'
@@ -90,7 +91,16 @@ export function workbench({ask,split,checked,say,render,preview}){
       const shots=checked({script,hints,approved:true,mode:'rich',moves:action==='movie'?data.moves??[]:[]})
       guard(shots.length&&shots.length<=40)
       const marker={id:active.id,revision:draft.script.revision}
-      if(action==='movie')return film({data,shots,draw:run,signal,progress,level})
+      if(action==='movie'){
+        // 旧网页也能在配音前拒绝敏感字段，不消耗绘图额度。各批发出前仍按原规则复核。
+        cleanVisual(title,44)
+        cleanVisual(script.replaceAll('\n',''),500)
+        for(const shot of shots)cleanVisual(shot.text,500)
+        for(const hint of hints)cleanVisual(hint,120)
+        cleanVisual(data.brief??'',120)
+        cleanVisual(data.direction??'',120)
+        return film({data,shots,draw:run,signal,progress,level})
+      }
       if(action==='say'){
         const result=await say(shots.map(shot=>shot.text),signal)
         signal.throwIfAborted()

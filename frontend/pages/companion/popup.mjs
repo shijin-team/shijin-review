@@ -138,7 +138,7 @@ function approvalWindow(expected,accept){
       }
       nextAlive=Date.now()+20000
       limit=[1,2,3].includes(answer.drawSlots)?answer.drawSlots:1
-      send({type:'connected',model:answer.model,account:answer.account,drawSlots:limit,
+      send({type:'connected',usageWords:true,model:answer.model,account:answer.account,drawSlots:limit,
         localFilm:answer.localFilm===true,filmReason:answer.filmReason})
       cancel.textContent='断开并关窗'
       status.textContent='已连接。请保留此窗口，回到拾金继续创作。'
