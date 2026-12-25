@@ -1,0 +1,92 @@
+/* 时间范围是一个控件。紧凑时保留完整的两个日期，弹窗内留出拖动区。 */
+.wx-dates {min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;container-type:inline-size}
+.wx-dates-top {display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.wx-dates-top>strong {font-size:14px;font-weight:650}
+.wx-count {color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums}
+.wx-between {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 34px;align-items:center;
+  min-height:44px;overflow:hidden;border:1px solid var(--rule);border-radius:var(--small);background:var(--surface)}
+.wx-between:focus-within {outline:2px solid var(--focus);outline-offset:2px}
+#wxDirect .wx-between input[type=date] {min-width:0;min-height:44px;padding:0 2px;font:550 14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;
+  background:none;border-radius:0;border:0;cursor:pointer;appearance:none;text-align:center;font-variant-numeric:tabular-nums}
+#wxDirect .wx-between input[type=date]:is(:hover,:focus-visible) {background:var(--mint);outline:none}
+.wx-between input::-webkit-calendar-picker-indicator,.wx-between input::-webkit-inner-spin-button {display:none}
+.wx-between input::-webkit-date-and-time-value {text-align:center;margin:0}
+.wx-between input::-webkit-datetime-edit {padding:0;display:flex;justify-content:center}
+.wx-between input::-webkit-datetime-edit-fields-wrapper {padding:0}
+.wx-date-arrow {color:var(--dim);font-size:12px}
+.wx-dates-open {font-size:0;height:100%;display:grid;place-items:center;color:var(--green);position:relative}
+.wx-dates-open::before {content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:15px;height:14px;border:1.5px solid;border-radius:3px;
+  background:linear-gradient(to bottom,transparent 3px,currentColor 3px 4px,transparent 4px),
+  radial-gradient(circle at 33% 60%,currentColor 1px,transparent 1.3px),radial-gradient(circle at 65% 60%,currentColor 1px,transparent 1.3px)}
+.wx-dates-open::after {content:"";position:absolute;left:50%;transform:translateX(-50%);top:calc(50% - 10px);width:7px;height:4px;border-inline:1.5px solid}
+.wx-quicks {display:grid;grid-template-columns:1fr 1.12fr 1.24fr 1fr;gap:5px}
+.wx-fast {font-size:13px;color:var(--ink);border:1px solid var(--edge);border-radius:var(--small);min-height:34px;white-space:nowrap;line-height:1.4}
+.wx-dates-open:hover,.wx-sheet-close:hover,.wx-fast:hover,.wx-date-tab:hover {background:var(--soft)}
+.wx-dates .wx-fast[aria-pressed=true],.wx-dates .wx-date-tab[aria-pressed=true] {background:var(--mint);color:var(--green);border-color:var(--green);font-weight:650}
+@container (max-width:287px) {
+  .wx-between {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 30px}
+  #wxDirect .wx-between input[type=date] {font-size:13px}
+}
+@container (max-width:249px) {
+  .wx-between {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .wx-dates-open {display:none}
+  .wx-quicks {gap:3px}
+  .wx-fast {font-size:12px}
+}
+html[data-skin] dialog.wx-date-sheet {position:fixed;inset:0;margin:auto;width:min(410px,calc(100vw - 24px));max-width:none;
+  background:var(--surface);padding:20px;max-height:calc(100dvh - 28px);overscroll-behavior:contain;border-radius:18px;
+  color:var(--ink);box-shadow:0 24px 96px #0a0b1433;overflow-y:auto}
+.wx-date-sheet::backdrop {background:rgb(17 20 24 / 44%);backdrop-filter:blur(3px)}
+.wx-date-sheet .wx-dates-top {flex-wrap:nowrap}
+#wxDatesTitle {font:700 19px/1.4 "Microsoft YaHei","Noto Sans SC",sans-serif;letter-spacing:0;margin:0}
+.wx-sheet-close {height:36px;width:36px;font:400 25px/1 sans-serif;color:var(--dim);border-radius:50%}
+.wx-date-tabs,.wx-date-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.wx-date-tab {display:grid;justify-items:start;gap:2px;text-align:left;border:1px solid var(--edge);border-radius:var(--small);
+  padding:9px 13px;min-width:0;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.45}
+.wx-date-tab small {font-size:12px;color:var(--dim)}
+.wx-date-tab[aria-pressed=true] small {color:inherit}
+.wx-date-tab strong {font:650 17px/1.45 "Segoe UI",sans-serif}
+.wx-wheels {--row:40px;position:relative;display:grid;grid-template-columns:1.24fr 1fr 1fr;margin:15px 0 13px;font-variant-numeric:tabular-nums}
+.wx-wheels::before {content:"";position:absolute;inset-inline:0;top:calc(2 * var(--row));height:var(--row);
+  border-radius:var(--small);background:var(--mint);pointer-events:none}
+.wx-wheel {height:calc(5 * var(--row));padding-block:calc(2 * var(--row));overflow-y:auto;overscroll-behavior:contain;
+  scroll-snap-type:y mandatory;scrollbar-width:none;scroll-behavior:auto;touch-action:pan-y;position:relative;user-select:none;
+  cursor:grab;min-width:0;border-radius:var(--small);color:var(--dim);-webkit-user-select:none}
+.wx-wheel::-webkit-scrollbar {display:none}
+.wx-wheel span {display:block;height:var(--row);font-size:15px;line-height:var(--row);text-align:center;scroll-snap-align:center}
+.wx-wheel span.wx-picked {font-size:18px;color:var(--green);font-weight:700}
+.wx-wheel.wx-drag {scroll-snap-type:none;cursor:grabbing}
+.wx-wheel:focus-visible,.wx-dates-open:focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+.wx-date-sheet .wx-date-note {margin:0;text-align:center;font-size:13px;line-height:1.6;color:var(--dim)}
+.wx-dates .wx-date-error {color:var(--amber);font-weight:600}
+.wx-date-actions {grid-template-columns:1fr 1.6fr}
+.wx-date-actions button {min-height:44px}
+.wx-archive .actions {display:flex;gap:8px;flex-wrap:wrap;justify-content:start}
+.wx-archive .actions>button {white-space:normal;flex:1 1 132px}
+.wx-archive .actions>button:focus-visible {outline-offset:1px}
+#wxDirect .wx-ai {padding:8px 12px;background:var(--soft);color:var(--dim)}
+#wxDirect .wx-ai-info {padding:0;margin:0;font-size:13px;border:none;background:none}
+#wxDirect .wx-ai-info summary {color:var(--dim);font-size:13px;font-weight:500;cursor:pointer;line-height:1.65}
+#wxDirect .wx-ai-info p {font-size:13px;margin:6px 0 0;color:var(--ink);line-height:1.65}
+#wxDirect #wxCalendar {text-align:left;min-height:34px}
+#wxConnected .text-button {margin-left:8px}
+.wx-option.wx-archive {border-color:var(--rule);padding:16px;background:var(--soft)}
+.wx-option.wx-archive small {font-size:12px;line-height:1.6}
+.wx-option.wx-alternate {gap:6px}
+.wx-option.wx-alternate h3 {font-size:15px}
+.wx-option.wx-alternate p {font-size:13px}
+.wx-stack #wxStatus,.wx-stack .wx-notice,.wx-stack .warn {overflow-wrap:anywhere}
+@media (max-width:520px) {
+  html[data-skin] dialog.wx-date-sheet {inset:auto 0 12px;padding:15px;margin-inline:auto}
+  .wx-date-tab {padding:8px 10px}
+  .wx-date-tab strong {font-size:16px}
+  .wx-wheels {--row:44px}
+  .wx-fast {min-height:38px}
+}
+@media (max-height:510px) {
+  html[data-skin] dialog.wx-date-sheet {inset:0;margin:auto;padding:12px 16px;max-height:calc(100dvh - 12px)}
+  .wx-date-tabs,.wx-date-actions {margin-top:6px}
+  .wx-date-tab {padding:5px 10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .wx-wheels {--row:34px;margin:7px 0}
+  .wx-date-actions {position:sticky;bottom:-4px;background:var(--surface)}
+}

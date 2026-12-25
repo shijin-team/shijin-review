@@ -1,0 +1,26 @@
+{
+  "teacherId": "teacher-lin",
+  "messages": [
+    {
+      "id": "sn-q1",
+      "speakerId": "student-a",
+      "speakerName": "学员甲",
+      "text": "室内录播客回声很大，怎么处理？",
+      "at": "2026-12-24T10:00:00+08:00"
+    },
+    {
+      "id": "sn-s1",
+      "speakerId": "student-lin",
+      "speakerName": "林老师",
+      "text": "我听说必须买专业隔音棚才行。",
+      "at": "2026-12-24T10:01:00+08:00"
+    },
+    {
+      "id": "sn-t1",
+      "speakerId": "teacher-lin",
+      "speakerName": "林老师",
+      "text": "先把麦克风离嘴一拳远，背面拉上厚窗帘就能明显减回声。",
+      "at": "2026-12-24T10:02:00+08:00"
+    }
+  ]
+}

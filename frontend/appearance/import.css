@@ -1,0 +1,256 @@
+/* 仅本机创作台使用单入口。核对页与进入选题后的工作区保持原布局。 */
+#start[data-record]:not([data-record=loaded]):not([data-record=courses]) {
+  display:grid;grid-template-columns:minmax(0,1fr);margin-inline:auto;width:min(100%,760px)
+}
+#start[data-record]:not([hidden]) ~ #scope {display:none}
+#start[data-record] .import {position:relative;overflow:visible;align-self:start;padding:clamp(16px,2.15vw,28px)}
+#start[data-record] .record-heading {display:flex;align-items:center;gap:10px;margin:0 0 18px;min-width:0}
+#start[data-record] .record-tab {display:inline-flex;align-items:center;gap:8px;font-size:20px;line-height:1.4;font-weight:720;color:var(--ink);white-space:nowrap}
+.record-tab .sj-icon {color:var(--green);width:22px;height:22px}
+#start .record-tab[aria-pressed=false] {color:var(--green);font-size:16px}
+#start .record-tab[aria-pressed=false] .sj-icon {display:none}
+#start .record-tab[aria-pressed=false]::before {content:'←'}
+#start .record-corner {position:relative;margin-left:auto;flex:none}
+#moreImports,#wxFilterToggle,#wxConnect,#wxReset {min-height:34px;font-size:14px}
+#moreImports,#wxFilterToggle {color:var(--dim);gap:9px}
+#moreImports::after,#wxFilterToggle::after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  transform:translateY(-2px) rotate(45deg);margin-right:3px}
+#moreImports[aria-expanded=true]::after,#wxFilterToggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#moreImports:hover,#wxFilterToggle:hover,#moreImports[aria-expanded=true],#wxFilterToggle[aria-expanded=true] {color:var(--green)}
+#importOptions {position:absolute;right:-6px;top:calc(100% + 4px);width:min(212px,calc(100vw - 60px));z-index:12;
+  border-radius:14px;padding:6px;background:var(--surface);border:1px solid var(--edge);box-shadow:0 12px 35px #10131226,0 2px 4px #10131212;
+  max-height:min(410px,65dvh);overflow:auto;overscroll-behavior:contain}
+#start #importOptions .tabs,#importOptions .privacy,#importOptions .record-group {display:grid;grid-template-columns:minmax(0,1fr);
+  margin:0;background:none;gap:0;padding:0;border:none}
+#importOptions .record-group,#importOptions .privacy {padding-top:5px;margin-top:5px;border-top:1px solid var(--edge)}
+#importOptions .privacy>span {display:none}
+#start #importOptions :is(button,a) {display:flex;width:100%;align-items:center;justify-content:flex-start;gap:9px;white-space:normal;
+  min-height:38px;margin:0;padding:8px 12px;border-radius:8px;text-align:left;color:var(--ink);background:none;border:none;
+  font-size:14px;font-weight:540;line-height:1.4;text-decoration:none}
+#start #importOptions :is(button,a):is(:hover,:focus-visible,[aria-pressed=true]) {background:var(--mint);color:var(--green)}
+#start #importOptions .tabs button {min-height:42px;font-weight:640}
+#start #importOptions .tabs .sj-icon {display:inline;color:var(--green)}
+#start #importOptions .privacy :is(button,a) {min-height:32px;font-size:13px;color:var(--dim)}
+#start #wxDirect {gap:9px}
+.record-fields,.record-selects {display:grid;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.record-fields>div {min-width:0}
+#start .record-fields label {font-size:14px;margin:0 0 7px;font-weight:620;color:var(--ink)}
+#wxDirect #wxSender {font-size:16px;height:52px;border-radius:12px;padding:0 15px;background:var(--soft);margin:0}
+#wxDirect #wxSender::placeholder {color:var(--dim);opacity:1}
+#wxDirect #wxSender:focus {background:var(--surface);border-color:var(--green)}
+#start .record-summary {display:grid;gap:12px;min-width:0}
+.record-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--edge);background:var(--soft);border-radius:13px;padding:14px 0}
+.record-counts>div {display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--dim)}
+.record-counts>div+div {border-left:1px solid var(--edge)}
+.record-counts strong {font:650 24px/1.2 "Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.record-counts>div:first-child strong,.record-ledger summary {color:var(--green)}
+.record-groups {display:flex;gap:6px;flex-wrap:wrap;font-size:13px}
+.record-groups span {padding:4px 9px;background:var(--mint);color:var(--green);border-radius:8px;overflow-wrap:anywhere}
+#start .record-ledger {min-width:0;padding-block:3px 12px;border-bottom:1px solid var(--edge)}
+#start .record-ledger summary {cursor:pointer;font-weight:650;font-size:14px}
+#start .record-selects {grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 8px;gap:8px}
+#start .record-selects select {width:100%;min-width:0;font-size:13px;min-height:36px;margin:0;padding:5px 8px}
+#wxRecordList {margin-top:8px;overscroll-behavior:contain}
+#wxRecordList article,#start .chat-preview article {min-width:0;overflow-wrap:anywhere}
+#wxRecordList small {font-size:12px;color:var(--dim)}
+#wxRecordList .chat-by {gap:4px 10px}
+#wxOrigin {overflow-wrap:anywhere}
+.record-query {position:relative;min-width:0}
+#wxDirect #wxRequest {height:52px;margin:0;padding:0 47px 0 16px;font-size:16px;background:var(--soft);border-radius:12px}
+#wxDirect #wxRequest:focus {background:var(--surface);border-color:var(--green)}
+#wxDirect #wxRequest::placeholder {color:var(--dim);opacity:1}
+#wxDirect #wxSpeak {position:absolute;top:6px;right:5px;color:var(--dim);background:none;border:0;border-radius:9px;
+  width:40px;height:40px;min-height:0;display:grid;place-items:center;padding:0}
+#wxDirect #wxSpeak:hover {background:var(--mint);color:var(--green)}
+#wxSpeak svg {width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#wxDirect #wxFind {font-size:16px;min-height:48px;padding-inline:24px;border-radius:12px}
+.record-tools {display:flex;gap:6px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#wxHint {font-size:13px;line-height:1.65;color:var(--dim)}
+#wxFilters {margin:0 0 6px}
+#wxResults {padding-top:16px;border-top:1px solid var(--edge)}
+#start #wxResults h2 {font:660 16px/1.45 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+#start #wxResults h3 {font:660 16px/1.4 "Microsoft YaHei",sans-serif}
+#wxSingle {justify-self:start;font-weight:550;font-size:13px}
+#wxResults>.wx-stack:empty,#importName:empty {display:none}
+#start #wxConnected {display:flex;justify-content:space-between;align-items:center;gap:8px}
+#wxRelease {flex:none}
+#start .chat-note summary {cursor:pointer;font-size:14px}
+#start[data-record=courses] .import {align-self:start}
+#start[data-record=courses] .record-heading {margin:0}
+@media(max-width:740px){
+  #start[data-record] .import {padding:16px}
+  #start[data-record] .record-heading {gap:8px;margin-bottom:14px}
+  #start[data-record] .record-tab {font-size:18px;gap:6px}
+  #start[data-record] .record-tab .sj-icon {width:19px;height:19px}
+  #wxDirect #wxFind {padding-inline:15px}
+  #start #wxConnected {display:grid;justify-items:start}
+}
+@media(max-width:600px){
+  .record-fields {grid-template-columns:minmax(0,1fr)}
+  #wxDirect #wxRequest,#wxDirect #wxSender {height:48px}
+  #wxDirect #wxSpeak {top:4px}
+  #wxDirect #wxFind {min-height:45px}
+  #wxConnect,#wxReset,#wxFilterToggle,#moreImports {font-size:13px}
+  #importName {display:none}
+  #start .record-heading .record-tab[aria-pressed=false] {font-size:15px}
+  [data-skin=studio] .sj-courses:has(#start[data-record]:not([hidden])) .sj-sub {display:none}
+}
+
+/* 首页从连接到导入。手机上保持状态、日期和主按钮可见。 */
+html[data-skin] .sj-courses:has(#start[data-record]:not([hidden])) .guide-model {
+  margin:0 auto 16px; width:min(100%,760px); align-items:center;
+  background:var(--surface);padding:clamp(16px,2.15vw,28px);gap:12px 20px
+}
+html[data-skin] .sj-courses:has(#start[data-record=group]:not([hidden])) .page-title {
+  width:min(100%,760px);margin-inline:auto;padding-block:28px 24px
+}
+.sj-courses:has(#start[data-record=group]:not([hidden])) .sj-headline br {display:none}
+html[data-skin] .sj-courses:has(#start[data-record=group]:not([hidden])) .sj-headline {
+  font-size:clamp(26px,3vw,39px);line-height:1.36;letter-spacing:-.035em
+}
+.sj-courses:has(#start[data-record=group]:not([hidden])) .sj-sub {margin-top:6px}
+html[data-skin] .guide-model .ai-name {gap:8px 10px}
+html[data-skin] .guide-model .ai-name strong {font-size:19px;font-weight:700}
+html[data-skin] .guide-model .ai-name::before,
+html[data-skin] #start[data-record=group] .record-tab::before {
+  content:'1';display:inline-grid;place-items:center;width:24px;height:24px;font:650 14px/1 'Segoe UI',sans-serif;
+  border-radius:50%;background:var(--mint);color:var(--green);flex:none
+}
+html[data-skin] #start[data-record=group] .record-tab::before {content:'2'}
+#start[data-record=group] .record-tab .sj-icon {display:none}
+html[data-skin] .guide-model .ai-state {
+  display:inline-flex;align-items:center;gap:6px;border-radius:16px;color:var(--dim);background:var(--soft);font-size:12px
+}
+.guide-model .ai-state::before {content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+html[data-skin] .guide-model[data-connection=account] .ai-state,
+html[data-skin] .guide-model[data-connection=verified] .ai-state {color:var(--green);background:var(--mint)}
+.guide-model[data-connection=account] .ai-state::before {background:#ce922a}
+.guide-model[data-connection=failed] .ai-state::before {background:#dc6d4f}
+.guide-version {font-size:14px;font-weight:600}
+html[data-skin] .guide-model .guide-body {flex:1 1 380px;min-width:0;overflow-wrap:anywhere}
+html[data-skin] .guide-model .guide-body p {line-height:1.65;margin:9px 0 0;font-size:14px}
+html[data-skin] .guide-model .guide-actions {flex:0 0 auto;display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end}
+html[data-skin] .guide-model button {min-height:42px;font-size:14px;border-radius:11px}
+.guide-model .guide-actions:has(#aiVerify:not([hidden])) {flex-direction:column-reverse}
+html[data-skin] .guide-model .guide-actions:has(#aiVerify:not([hidden]),#aiStop:not([hidden])) #aiConnect {
+  min-height:28px; padding:0;background:transparent;color:var(--dim);font-weight:500;font-size:13px;border:none
+}
+.guide-model .guide-actions:has(#aiStop:not([hidden])) #aiConnect {display:none}
+.guide-model .guide-actions:has(#aiStop:not([hidden])) #aiVerify {display:none}
+.ai-guidance {font-size:13px;color:var(--dim);margin-top:6px}
+.ai-guidance summary {color:var(--green);cursor:pointer;width:fit-content}
+#start[data-record=group] .record-heading {margin-bottom:10px}
+#wxHint {font-size:14px;line-height:1.65;margin:0 0 5px}
+#start .record-tools {margin-top:1px}
+#start #wxFilterToggle {background:var(--soft);border:1px solid var(--edge);padding:5px 12px;border-radius:9px;color:var(--ink)}
+#wxResults:has(>h2:empty):has(>#wxStatus:empty):has(>div:empty),#wxResults h2:empty,#wxStatus:empty {display:none}
+#start #wxResults .wx-stack {gap:12px}
+.record-help {font-size:13px;color:var(--dim);line-height:1.7}
+.record-help summary {cursor:pointer;color:var(--green);width:fit-content;max-width:100%}
+#start #wxDocument {
+  display:flex;width:100%;min-width:0;min-height:46px;align-items:center;justify-content:center;
+  color:var(--ink);background:transparent;border:1px dashed var(--edge);border-radius:12px;
+  font-size:14px;font-weight:600;padding:9px 12px;gap:8px;flex-wrap:wrap;white-space:normal;line-height:1.4
+}
+#wxDocument svg {width:19px;height:19px;stroke:var(--green);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#wxDocument small {font-weight:460;color:var(--dim);font-size:13px}
+#start #wxDocument:is(:focus-visible,:hover),#start .doc-drag #wxDocument {border-color:var(--green);background:var(--mint)}
+#fromChat.doc-drag {outline:2px dashed var(--green);outline-offset:5px;border-radius:12px}
+#wxDocumentView {gap:10px;min-width:0}
+#wxDocumentView .doc-file {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+#wxDocumentView .doc-file strong {flex:1 1 125px;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+#wxDocumentView .doc-file button {min-height:36px;font-size:13px}
+#wxDocumentView .doc-filters {padding-top:12px;gap:10px}
+#wxDocumentView .record-selects {grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:10px}
+#wxDocumentView label {min-width:0;color:var(--ink);font-size:14px}
+#wxDocumentView input {font-size:15px;width:100%;min-width:0;margin:5px 0 0;min-height:42px}
+#wxDocumentView .actions {margin:0;gap:8px}
+#wxDocumentView .actions button {flex:1 1 100px;min-height:40px;font-size:14px}
+#docStatus {margin:0;overflow-wrap:anywhere}
+#docGroupMatches {display:flex;gap:6px;flex-wrap:wrap;max-height:155px;overflow-y:auto}
+#docGroupMatches button {max-width:100%;min-height:35px;white-space:normal;overflow-wrap:anywhere;line-height:1.45;
+  padding:6px 10px;background:var(--soft);color:var(--ink);border:1px solid var(--edge);font-size:13px;border-radius:9px}
+#docGroupMatches button:is(:hover,[aria-pressed=true]) {background:var(--mint);border-color:var(--green);color:var(--green)}
+#docContext {justify-self:start;text-align:left;font-size:14px}
+#start .chat-identity {gap:10px}
+#chatPeopleCount {font-size:13px;line-height:1.5;margin:0}
+#start .chat-identity :is(input,select) {width:100%;min-height:44px;min-width:0;margin-top:5px}
+#start .chat-identity label {min-width:0;color:var(--ink);font-size:14px}
+#start .evidence-view {min-width:0;gap:10px}
+.evidence-counts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#start .evidence-tab {display:grid;min-width:0;justify-items:center;gap:4px;border-radius:11px;border:1px solid var(--edge);
+  color:var(--dim);background:var(--surface);font-size:13px;font-weight:520;padding:10px 2px;white-space:normal;line-height:1.4}
+#start .evidence-tab strong {color:var(--ink);font:640 22px/1.25 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+#start .evidence-tab:is([aria-pressed=true],:hover) {background:var(--mint);color:var(--green);border-color:var(--green)}
+#start .evidence-tab[aria-pressed=true] strong {color:var(--green)}
+#chatVerified {font-size:13px;line-height:1.55;margin:0}
+#chatJson {min-width:0}
+#chatJson .doc-json {max-height:280px;overflow:auto;font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;overscroll-behavior:contain}
+#start .chat-downloads {display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#start .chat-downloads button {white-space:normal;min-height:40px;flex:1 1 140px;font-size:13px;padding:8px 6px}
+#chatNext {width:100%;min-height:46px}
+#chatPreview {overscroll-behavior:contain;min-width:0}
+@media(max-width:410px){
+  #wxDocumentView .record-selects {grid-template-columns:minmax(0,1fr)}
+  #start #wxDocument {gap:2px 6px;padding-inline:4px}
+  #wxDocument small {font-size:12px}
+}
+.record-help p {margin-top:7px;overflow-wrap:anywhere}
+#wxAccess {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--green);font-size:13px;margin:0 0 10px}
+#wxAccess[hidden] {display:none}
+#wxAccess .text-button {font-size:13px;padding:0}
+#wxDirect .record-help {margin-top:1px}
+#wxDirect .wx-helper {display:grid;gap:6px;padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);text-align:left}
+#wxDirect .wx-helper strong {font-size:15px;line-height:1.5}
+#wxDirect .wx-helper p {margin:0;color:var(--dim);font-size:13px;line-height:1.65}
+.wx-helper-actions {display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px;margin-top:4px}
+#wxDirect .wx-helper a {display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-size:14px;font-weight:650;color:var(--green);text-decoration:none}
+#wxDirect .wx-helper-download {padding:8px 15px;background:var(--mint);border:1px solid currentColor;border-radius:10px}
+#wxDirect .wx-helper a:hover {text-decoration:underline;text-underline-offset:4px}
+#wxDirect .wx-helper a:focus-visible {outline:3px solid var(--green);outline-offset:3px}
+#wxResults #wxLocalChoices {display:grid;gap:8px;min-width:0}
+#wxResults #wxLocalChoices button {text-align:left;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+#wxResults[aria-busy="true"] #wxStatus {color:var(--green)}
+#start #wxConnected {align-items:center}
+.guide-offline:has(~ #start[hidden]) {display:none}
+@media(max-width:740px){
+  html[data-skin] .sj-courses:has(#start[data-record=group]:not([hidden])) .page-title {padding-block:17px 15px}
+  html[data-skin] .sj-courses:has(#start[data-record=group]:not([hidden])) .guide-model {margin-bottom:12px}
+  html[data-skin] .guide-model .guide-actions {width:100%;justify-content:flex-start}
+  html[data-skin] .guide-model .guide-actions:has(#aiVerify:not([hidden])) {flex-direction:row-reverse;justify-content:flex-end}
+  html[data-skin] .guide-model .guide-actions .primary {flex:1}
+  html[data-skin] .guide-model .guide-body p,#wxHint {font-size:13px}
+  html[data-skin] .guide-model .ai-name {gap:6px}
+  html[data-skin] .guide-model .ai-name strong {font-size:18px}
+  .guide-model .guide-version {font-size:13px}
+  .sj-courses:has(#start[data-record=group]:not([hidden])) .sj-sub {display:none}
+  .sj-courses:has(#start[data-record=group]:not([hidden])) .sj-kicker {display:none}
+}
+/* 首次导入。授权前展示本机数据边界，窄屏下两项操作均可见。 */
+#wxGuide:not([open]) {display:none}
+#wxGuide {
+  box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;
+  width:min(480px,calc(100vw - 28px));height:fit-content;max-height:calc(100dvh - 32px);
+  overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--edge);border-radius:20px;
+  color:var(--ink);background:var(--surface);box-shadow:0 18px 75px #080f1c38;text-align:left
+}
+#wxGuide::backdrop {background:rgba(16,21,22,.56);backdrop-filter:blur(3px)}
+#wxGuide .wx-guide-body {padding:clamp(18px,4.8vw,28px);font-size:14px;line-height:1.65}
+#wxGuide small {display:block;color:var(--green);font-size:13px;letter-spacing:.06em;font-weight:650}
+#start #wxGuide h2 {color:var(--ink);font:720 clamp(19px,5.2vw,23px)/1.4 "Microsoft YaHei",sans-serif;margin:6px 0 10px}
+#start #wxGuide p {font-size:14px;line-height:1.68;margin:0;color:var(--dim);overflow-wrap:anywhere}
+#wxGuide ol {list-style:none;margin:16px 0;padding:0;display:grid;gap:12px}
+#wxGuide li {display:flex;align-items:flex-start;gap:10px}
+#wxGuide li>span {flex:none;display:grid;place-items:center;border-radius:100%;width:24px;height:24px;background:var(--mint);color:var(--green);font-weight:700}
+#wxGuide strong {font-size:15px;color:var(--ink)}
+#start #wxGuide .wx-boundary {border-radius:10px;background:var(--soft);padding:10px 13px;margin:0 0 10px;color:var(--ink)}
+#start #wxGuide .record-help p {font-size:13px;margin-top:7px}
+.wx-guide-actions {display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:16px}
+#start #wxGuide button {min-height:46px;font-size:15px;border-radius:11px;padding:9px 14px;white-space:normal}
+#start #wxGuide .wx-guide-term {font-size:12px;text-align:center;margin-top:9px}
+#start #wxResults .wx-next {display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+#start #wxResults .wx-next button {min-height:40px}
+@media(max-width:360px){
+  #start #wxGuide button {font-size:14px;padding-inline:8px}
+  #start #wxGuide p {font-size:13px}
+}

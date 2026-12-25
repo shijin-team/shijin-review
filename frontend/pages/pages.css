@@ -1,0 +1,116 @@
+.web-placeholder,.web-results:empty {display:none!important}
+body[data-mode=pages] #wxDirect .record-help {display:flex;align-items:center;gap:10px;justify-content:space-around;flex-wrap:wrap}
+html[data-skin] body[data-mode=pages]:not(:has(#webGPT)) #start[data-record=group] .record-tab::before {content:'1'}
+body[data-mode=pages] #start #wxDocument {min-height:90px;cursor:pointer;border-width:1.5px;background:var(--soft);font-size:16px;flex-wrap:wrap;padding:14px;gap:8px}
+body[data-mode=pages] #start #wxDocument small {flex-basis:100%}
+body[data-mode=pages] #start #wxDocument:hover {background:var(--mint)}
+body[data-mode=pages] #wxDirect .web-hint {font-size:13px;line-height:1.6;color:var(--dim);border-top:1px solid var(--rule);margin:0;padding-top:12px}
+body[data-mode=pages] #start #wxDirect .wx-helper {grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center}
+body[data-mode=pages] #wxDirect .wx-helper p {grid-column:1}
+body[data-mode=pages] #wxDirect .wx-helper-actions {grid-column:2;grid-row:1 / span 2;margin-top:0}
+@media(max-width:760px){
+  body[data-mode=pages] #start #wxDirect .wx-helper {grid-template-columns:minmax(0,1fr)}
+  body[data-mode=pages] #wxDirect .wx-helper-actions {grid-column:1;grid-row:auto;margin-top:6px}
+}
+body[data-mode=pages] #wxDirect .record-help button {min-height:44px}
+.web-export .actions {flex-wrap:wrap;gap:10px}
+.web-export input[type=file] {width:100%;max-width:100%;min-width:0;margin-top:10px;font-size:14px}
+.web-export input::file-selector-button {padding:9px 13px;border:1px solid var(--rule);border-radius:8px;background:var(--mint);color:var(--green);cursor:pointer}
+.web-export .web-results video {display:block;max-width:100%;max-height:52vh;margin:auto;border-radius:12px;background:#151515}
+.web-results a {text-align:center}
+.web-export .pc-link-actions {display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.web-export .pc-link-actions>* {display:inline-flex;align-items:center;justify-content:center;flex:1 1 120px}
+.web-export .pc-render {border:1px solid var(--edge);padding:14px;border-radius:12px;background:var(--soft);gap:10px}
+.web-export .pc-render p {margin:0}
+.pc-thumbs {display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.pc-thumbs:empty {display:none}
+.pc-thumb {position:relative;aspect-ratio:1;background:var(--soft);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.pc-thumb span {position:absolute;left:4px;bottom:4px;color:white;font-size:12px;padding:1px 6px;border-radius:4px;background:#162b29c9}
+.pc-thumb img {width:100%;height:100%;display:block;object-fit:contain}
+body[data-mode=pages] #wxDirect .wx-helper {margin-top:4px}
+html[data-skin] #webGPT {display:flex;gap:12px 18px;flex-wrap:wrap;min-width:0;max-width:100%;align-items:center;justify-content:space-between}
+html[data-skin] #webGPT .guide-body {min-width:0;flex:1 1 350px}
+html[data-skin] #webGPT .guide-actions {min-width:0;flex-wrap:wrap}
+#webGPT .pc-steps {width:100%;min-width:0;line-height:1.65;padding-top:8px;border-top:1px solid var(--edge);font-size:14px}
+#webGPT .pc-steps ol {margin:4px 0 12px;padding-inline-start:23px}
+#webGPT .pc-steps li {padding:2px 0}
+#webGPT .pc-steps p {margin:10px 0 0;font-size:13px}
+#webGPT .pc-resume{width:100%;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border-top:1px solid var(--edge);padding-top:12px}
+#webGPT .pc-resume span{font-size:13px;line-height:1.55;color:var(--dim);flex:1 1 210px}
+#webGPT .pc-link-actions {display:flex;align-items:stretch;gap:9px;flex-wrap:wrap}
+#webGPT .pc-link-actions>* {min-height:44px;font-size:14px;text-align:center}
+#webGPT .pc-link-actions a {display:inline-flex;align-items:center;justify-content:center}
+html[data-skin] #webGPT.pc-slim {padding:12px 18px}
+html[data-skin] #webGPT.pc-slim .ai-name::before {display:none}
+#webGPT [hidden],.web-ai-choice[hidden],#webPrefs[hidden],.web-export [hidden] {display:none!important}
+.web-ai-choice {display:grid;gap:12px;min-width:0}
+.web-ai-choice button {width:100%;min-height:44px}
+#webPrefs .ai-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:12px;margin:12px 0}
+#webPrefs input,#webPrefs select {width:100%;min-width:0}
+@media(max-width:600px){
+  html[data-skin] #webGPT .guide-actions, #webGPT .pc-link-actions>* {width:100%}
+  html[data-skin] #webGPT .guide-actions>button {flex:1 1 auto}
+}
+
+/* 模型偏好与本稿动画 */
+html[data-skin] #webGPT .ai-effort{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0;margin:9px 0}
+html[data-skin] #webGPT .ai-effort label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+html[data-skin] #webGPT .ai-effort select{width:auto;max-width:100%;min-width:0;min-height:38px}
+html[data-skin] #webGPT .ai-effort-note{font-size:13px;line-height:1.5}
+.web-motion,.web-motion-body{display:grid;gap:12px;min-width:0}
+.web-motion{border:1px solid var(--edge);padding:14px;border-radius:12px;background:var(--soft)}
+.web-motion :is(select,textarea,progress){width:100%;display:block;min-width:0;box-sizing:border-box;max-width:100%}
+.web-motion :is(select,textarea){font:inherit;font-weight:400;margin-top:5px}
+.web-motion :is(.muted,summary,.text-button){line-height:1.6;font-size:13px}
+.web-motion .muted{margin:0}
+.web-motion .text-button{padding:4px 0;font-weight:700;min-height:32px}
+.web-motion summary{cursor:pointer;font-weight:700;color:var(--green)}
+.web-motion details[open] summary{margin-bottom:8px}
+.web-motion-line,.web-tone{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px}
+.web-motion-tiles{display:flex;gap:6px;overflow:auto;max-width:100%}
+.web-motion-tiles:empty,.web-tone:empty{display:none}
+.web-motion-tiles canvas{flex:none;width:72px;border-radius:7px}
+.web-tone span{height:18px;border:1px solid var(--edge);border-radius:4px;flex:1 1 0;margin:9px 0}
+.web-motion progress{height:8px;accent-color:var(--green)}
+.draw-progress,.draw-quick{display:grid;gap:10px;min-width:0}
+.draw-summary,.draw-progress p{margin:0;line-height:1.65;font-size:13px;overflow-wrap:anywhere}
+.draw-summary{color:var(--green);font-weight:650;white-space:pre-line;font-variant-numeric:tabular-nums}
+.draw-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:7px;list-style:none;padding:0;margin:0;max-height:390px;overflow-y:auto}
+.draw-list li{min-width:0;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;background:var(--soft);border:1px solid var(--edge);border-radius:9px;padding:8px 10px;font-size:12px;font-variant-numeric:tabular-nums}
+.draw-list li[data-status="补绘中"]{border-color:var(--green)}
+.draw-list li[data-status="补绘中"] b{color:var(--green)}
+.draw-list li[data-status="等下一批"]{opacity:.8}
+.draw-sample{grid-column:1/-1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.draw-quick{border-top:1px solid var(--edge);padding-top:12px}
+.draw-progress button,.draw-quick button{white-space:normal;line-height:1.45;min-height:42px}
+.web-rail,.web-rail>*{min-width:0;max-width:100%}
+.web-rail{display:grid;gap:16px}
+.web-plan>summary,.web-shot-focus>summary{cursor:pointer;font-size:14px;font-weight:650;color:var(--green);line-height:1.65}
+.web-plan>.storyboard{box-shadow:none;padding:12px}
+.web-plan[open]>.muted{margin:12px 0}
+.web-export,.web-unsaved{min-width:0;scroll-margin-top:18px}
+.web-export>p{margin:0}
+.web-export .section-title{flex-wrap:wrap;align-items:center}
+.web-export .section-title h2{margin:0}
+.web-export :is(button,.secondary,.primary){white-space:normal;line-height:1.45}
+.web-export :is(.web-shot-focus,.web-motion,.pc-render){min-width:0}
+.web-export .web-shot-focus{padding:9px 12px;border:1px solid var(--edge);border-radius:10px}
+.web-shot-focus[open]>*+*{display:block;width:100%;min-width:0;margin-top:10px}
+.web-shot-focus :is(select,input){width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.web-shot-focus .muted{font-size:13px;line-height:1.6}
+.web-export #webCreate{width:100%;min-height:44px}
+.web-export #webParallel{width:100%;min-width:0}
+.web-export .local-thumbs .pc-thumb{aspect-ratio:9/16}
+.web-export .pc-local-mode{display:grid;gap:6px;min-width:0}
+.web-export .pc-local-mode select{width:100%;min-width:0}
+.web-export .pc-local-mode small{font-size:13px;line-height:1.55;color:var(--dim)}
+.web-export .pc-local-mode[data-route="local"] small{color:var(--green)}
+.web-export .draw-list li[data-status="已就绪"] b{color:var(--green)}
+.web-export .pc-render .muted{font-size:13px}
+body[data-mode=pages] .writing:has(.web-rail){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+body[data-mode=pages] .web-jump{display:none}
+@media(max-width:800px){
+  body[data-mode=pages] .writing:has(.web-rail){grid-template-columns:minmax(0,1fr)}
+  body[data-mode=pages] .web-jump{display:block;width:100%}
+  .web-export .web-motion,.web-export .pc-render{padding:10px}
+}

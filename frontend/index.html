@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="folio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>拾金 · 内容创作台</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/appearance/desk.css">
+  <link rel="stylesheet" href="/appearance/dates.css">
+  <link rel="stylesheet" href="/appearance/import.css">
+  <script type="module" src="/app.mjs"></script>
+  <script type="module" src="/appearance/boot.mjs"></script>
+</head>
+<body data-mode="mock">
+  <header class="mast">
+    <div class="wrap bar">
+      <div class="brand"><img src="/mark.svg" width="38" height="38" alt="">拾金<span>内容创作台</span></div>
+      <div class="tools">
+        <span class="mode" id="mode">模拟模式</span>
+        <button type="button" id="help" class="text-button"><span class="question" aria-hidden="true">?</span>使用说明</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <ol class="steps" aria-label="创作进度">
+      <li aria-current="step"><span>1</span>导入群聊</li>
+      <li><span>2</span>选题与出处</li>
+      <li><span>3</span>编辑口播</li>
+      <li><span>4</span>确认导出</li>
+    </ol>
+    <div class="page-title">
+      <div><h1 id="title" tabindex="-1">导入群聊记录</h1>
+      <p id="lead">从讲师的答疑和分享中，找到值得做成短视频的选题。</p></div>
+      <button type="button" class="text-button" id="reset" hidden>重新导入</button>
+    </div>
+    <aside id="notice" role="status" aria-live="polite" hidden></aside>
+    <section id="start" class="columns welcome" aria-label="选择导入方式">
+      <div class="panel import">
+        <div class="tabs">
+          <button id="fileTab" aria-pressed="true" aria-controls="fromFile">上传文件</button>
+          <button id="pasteTab" aria-pressed="false" aria-controls="fromText">粘贴文本</button>
+        </div>
+        <div id="fromFile">
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <button id="drop" type="button" class="drop">
+            <svg viewBox="0 0 112 88" width="112" height="88" fill="none" aria-hidden="true">
+              <path d="M10 26Q10 20 16 20H42L51 29H94Q100 29 100 35V73H10Z" fill="#79a38f" stroke="#226252" stroke-width="2"/>
+              <g transform="rotate(-9 47 30)"><rect x="22" y="9" width="53" height="55" rx="5" fill="#fff4cb" stroke="#bd8830" stroke-width="2"/><path d="M30 20H58M30 28H66" stroke="#c5a462" stroke-width="3" stroke-linecap="round"/></g>
+              <g transform="rotate(9 68 36)"><rect x="43" y="13" width="50" height="52" rx="5" fill="white" stroke="#367564" stroke-width="2"/><path d="M52 24H81M52 32H70" stroke="#79a38f" stroke-width="3" stroke-linecap="round"/></g>
+              <path d="M7 42Q6 37 13 37H100Q106 37 105 43L100 73Q99 79 92 79H20Q13 79 12 73Z" fill="#d8ebdd" stroke="#226252" stroke-width="2"/>
+              <path d="M56 68V49M47 58L56 49L65 58" stroke="#226252" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <strong>拖入群聊文件，或<span>点击选择</span></strong>
+            <small>支持 UTF-8 编码的 JSON 文件</small>
+          </button>
+        </div>
+        <div id="fromText" hidden>
+          <label class="sr" for="raw">群聊 JSON 文本</label>
+          <textarea id="raw" rows="7" spellcheck="false" placeholder="在这里粘贴消息数组或包含 messages 的 JSON 对象"></textarea>
+          <button class="primary" id="parse">读取记录</button>
+        </div>
+        <div class="privacy"><span>仅使用获准且脱敏的记录</span><button id="format" class="text-button">查看格式</button></div>
+      </div>
+      <article class="panel demo">
+        <img class="photo" src="/photo.svg" alt="落日山景中举着手机拍照的人">
+        <div class="sample-copy">
+          <div class="eyebrow">合成样例 A</div>
+          <h2>手机摄影课</h2>
+          <p>从一段逆光人像答疑开始，体验选题、核对原话和改稿。</p>
+          <button type="button" id="sample" class="primary">载入摄影样例<span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </section>
+    <div id="work"></div>
+    <p class="footnote" id="scope">当前模拟服务仅支持摄影样例 A，可核对改稿和提交结果，不生成视频。</p>
+    <noscript>请启用 JavaScript 后使用创作台。</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">如何使用拾金</h2>
+    <ol>
+      <li>导入 JSON 文件或粘贴文本，按编号选择讲师。</li>
+      <li>查看选题理由，展开出处，核对说话人、时间和原话。</li>
+      <li>修改口播和发布单，保存后核对新版本。</li>
+      <li>勾选确认，提交当前版本。模拟模式仅回显确认稿。</li>
+    </ol>
+    <h3>群聊格式</h3>
+    <p>每条消息需要唯一编号、说话人编号、带时区的时间和正文。也可只粘贴消息数组，稍后选择讲师。</p>
+    <pre id="example"></pre>
+    <div class="actions"><a href="/sample" download="shijin-a.json">下载合成样例 JSON</a>
+    <form method="dialog"><button class="primary">知道了</button></form></div>
+  </dialog>
+</body>
+</html>
